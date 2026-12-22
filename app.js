@@ -33,7 +33,7 @@ function mdLite(t){ // markdown simples e seguro (texto da IA)
 }
 
 /* ============ Supabase ============ */
-const CFG=window.NP_CONFIG||{};
+const CFG=window.NXFIT_CONFIG||{};
 let sb=null;
 const S={user:null,profile:null,days:{},date:TODAY(),period:30,admin:false,ai:false,booted:false};
 const timers={},pending={},writing={};
@@ -206,7 +206,7 @@ function renderAuth(){
     <button class="btn pri" style="width:100%;justify-content:center;margin-top:14px" data-act="au_signup">Criar acesso</button><div style="margin-top:12px"><button class="linkbtn" data-act="au_mode" data-m="login">‹ Voltar para entrar</button></div>`;
   if(m==="forgot")body=`<label class="f">E-mail<input type="text" id="au_email" autocomplete="email" inputmode="email"></label><button class="btn pri" style="width:100%;justify-content:center;margin-top:14px" data-act="au_forgot">Enviar link de recuperação</button><div style="margin-top:12px"><button class="linkbtn" data-act="au_mode" data-m="login">‹ Voltar</button></div>`;
   if(m==="recovery")body=`<label class="f">Nova senha (mín. 8 caracteres)<input type="password" id="au_pass" autocomplete="new-password"></label><button class="btn pri" style="width:100%;justify-content:center;margin-top:14px" data-act="au_newpass">Salvar nova senha</button>`;
-  if(m==="denied")body=`<p class="small">O e-mail <b>${esc(S.user&&S.user.email||"")}</b> não está na lista de acesso do Nutri Plano. Peça ao administrador para liberar.</p><button class="btn" data-act="logout">Sair</button>`;
+  if(m==="denied")body=`<p class="small">O e-mail <b>${esc(S.user&&S.user.email||"")}</b> não está na lista de acesso do NXFit. Peça ao administrador para liberar.</p><button class="btn" data-act="logout">Sair</button>`;
   $("#app").innerHTML=`<div class="auth"><div class="auth-brand">${brandLockup("brand-lg")}<div class="small muted" style="margin-top:10px">Dieta, treino e evolução — acesso restrito</div></div>
   <div class="card"><h1>${title}</h1>${body}<div class="err" id="au_err">${esc(AUTH.msg)}</div>${AUTH.ok?`<div class="ok">${esc(AUTH.ok)}</div>`:""}</div></div>`;
   const pw=$("#au_pass");if(pw)pw.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=$(".auth .btn.pri");b&&b.click()}});
@@ -758,7 +758,7 @@ function renderRelatorio(){
   $("#app").innerHTML=`<div class="row noprint" style="margin-bottom:14px"><h1 style="margin:0">Relatório para o nutricionista</h1><span class="sp"></span>
    <div class="chips">${[[7,"7 dias"],[14,"14 dias"],[30,"30 dias"],[90,"90 dias"]].map(([v,l])=>`<button class="chip ${REP_N==v?"on":""}" data-act="repn" data-v="${v}">${l}</button>`).join("")}</div></div>
   <div class="row noprint" style="margin-bottom:14px"><button class="btn pri" data-act="print">${ic("printer")} Imprimir / salvar PDF</button><button class="btn" data-act="csvdays">${ic("download")} Planilha — resumo por dia</button><button class="btn" data-act="csvfoods">${ic("download")} Planilha — todos os alimentos</button><button class="btn" data-act="csvtrain">${ic("download")} Planilha — treinos</button></div>
-  <div class="card" style="margin-bottom:14px"><h2>Nutri Plano — ${esc(name)}</h2><div class="small">Período: <b>${short(days[0])} a ${short(days[days.length-1])}</b> · Objetivo: <b>${esc(GOALS[P.goal].label)}</b>${P.rate?` (${nf(P.rate,2)}% do peso/semana)`:""} · Sexo ${P.sex==="m"?"M":"F"}, ${P.age} anos, ${P.height} cm</div>
+  <div class="card" style="margin-bottom:14px"><h2>NXFit — ${esc(name)}</h2><div class="small">Período: <b>${short(days[0])} a ${short(days[days.length-1])}</b> · Objetivo: <b>${esc(GOALS[P.goal].label)}</b>${P.rate?` (${nf(P.rate,2)}% do peso/semana)`:""} · Sexo ${P.sex==="m"?"M":"F"}, ${P.age} anos, ${P.height} cm</div>
    <div class="grid g4" style="margin-top:12px"><div class="tile"><div class="t">Meta atual</div><div class="v num" style="font-size:20px">${nf(P.targets.kcal)} kcal</div><div class="s">P ${P.targets.p} · C ${P.targets.c} · G ${P.targets.g} g</div></div>
    <div class="tile"><div class="t">Média consumida</div><div class="v num" style="font-size:20px">${avg("kcal")!=null?nf(avg("kcal"))+" kcal":"—"}</div><div class="s">P ${nf(avg("p"))} · C ${nf(avg("c"))} · G ${nf(avg("g"))} · fibra ${nf(avg("fib"))} g</div></div>
    <div class="tile"><div class="t">Peso (tendência)</div><div class="v num" style="font-size:20px">${(()=>{const a=days.map(d=>tmap[d]).find(v=>v!=null),b=[...days].reverse().map(d=>tmap[d]).find(v=>v!=null);return a!=null&&b!=null?`${nf(a,1)} → ${nf(b,1)} kg`:"—"})()}</div><div class="s">gasto estimado ${nf(P.tdee)} kcal/dia</div></div>
@@ -782,7 +782,7 @@ function exportCSV(kind){
     days.forEach(d=>{const day=S.days[d];if(!day||!day.meals)return;MEALS.forEach(([k,n])=>(day.meals[k]||[]).forEach(i=>rows.push([d,n,i.name,itemQty(i),dec(i.q),r0(i.kcal),dec(i.p),dec(i.c),dec(i.g),dec(i.fib)])))})}
   if(kind==="train"){rows=[["Data","Treino","Tipo","Atividade","Séries (reps×kg)","Duração (min)","Distância (km)","Ritmo","Calorias"]];
     days.forEach(d=>{const day=S.days[d];if(!day)return;(day.workouts||[]).forEach(x=>{if(x.type==="cardio")rows.push([d,day.wname||"","Cardio",(CARDIO.find(c=>c[0]===x.ctype)||[,""])[1],"",x.min||"",dec(x.km),paceTxt(x.min,x.km).split(" ·")[0],cardioKcal(x)||""]);else rows.push([d,day.wname||"","Musculação",x.name,setsTxt((x.sets||[]).filter(s=>s.r>0)),"","","",""])})})}
-  csvDownload(`nutriplano-${kind==="days"?"resumo":kind==="foods"?"alimentos":"treinos"}-${TODAY()}.csv`,rows);
+  csvDownload(`nxfit-${kind==="days"?"resumo":kind==="foods"?"alimentos":"treinos"}-${TODAY()}.csv`,rows);
 }
 
 /* ============ PERFIL ============ */
@@ -819,7 +819,7 @@ function previewTargets(){
   box.innerHTML=`<div class="preview" style="margin:0"><div><b class="num">${nf(t.kcal)}</b><span>kcal/dia</span></div><div><b class="num" style="color:var(--p)">${t.p}</b><span>proteína g</span></div><div><b class="num" style="color:var(--c)">${t.c}</b><span>carbo g</span></div><div><b class="num" style="color:var(--g)">${t.g}</b><span>gordura g</span></div></div><div class="tiny muted" style="margin-top:6px">Gasto ${S.profile&&S.profile.tdee?"estimado atual":"pela fórmula"}: ${nf(tdee)} kcal · basal ${nf(bmr(p,w))} kcal${t.floored?` · <b style="color:var(--warn)">limitada ao piso de ${nf(minKcal(p))} kcal</b>`:""}</div>`;
 }
 function onboardingHTML(){
-  return `<div class="welcome"><div class="hero"><h1>Bem-vindo ao Nutri Plano</h1><p class="muted" style="margin:0">Registre o que come pela quantidade, acompanhe treinos e peso, e deixe a meta de calorias se ajustar sozinha toda semana.</p></div>
+  return `<div class="welcome"><div class="hero"><h1>Bem-vindo ao NXFit</h1><p class="muted" style="margin:0">Registre o que come pela quantidade, acompanhe treinos e peso, e deixe a meta de calorias se ajustar sozinha toda semana.</p></div>
   <div class="card"><h2>Seus dados</h2>${profileFormHTML(null,true)}${typeof proOnboardField==="function"?proOnboardField():""}<div style="margin-top:14px" id="pfprev"></div><div class="row" style="margin-top:14px"><label class="btn ghost small" style="cursor:pointer">Importar backup do Claude<input type="file" id="impf" accept=".json,application/json" hidden></label><span class="sp"></span><button class="btn pri" data-act="pfcreate">Começar</button></div></div>
   <div class="row" style="margin-top:12px"><span class="tiny muted">${esc(S.user.email)}</span><span class="sp"></span><button class="btn sm ghost" data-act="logout">Sair</button></div></div>`;
 }
@@ -840,7 +840,7 @@ function renderPerfil(){
     <label class="switch small"><input type="checkbox" id="cy_on" ${cy.on?"checked":""}> Ativar ciclo treino/descanso</label>
     <div class="form" style="margin-top:10px"><label class="f">Dias de treino por semana<input type="number" id="cy_td" min="1" max="6" value="${cy.trainDays||4}"></label><label class="f">Calorias a mais no dia de treino<input type="number" id="cy_sh" step="50" value="${cy.shift||200}"><span class="hint">Vêm de carboidrato</span></label></div>
     <div class="small" id="cy_prev" style="margin-top:8px"></div><div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn" data-act="cysave">Salvar ciclo</button></div></div>
-   ${S.admin?`<div class="card"><h2>Inteligência artificial</h2>${S.ai?`<p class="small" style="margin:0;display:flex;gap:8px;align-items:center"><span style="color:var(--accent)">${ic("check")}</span> Ativada — foto do prato, estimativa de alimentos e relatório semanal disponíveis.</p>`:`<p class="small" style="margin-top:0">Desativada. Para ativar: no painel do Supabase, abra o projeto <b>nutriplano</b> → <b>Edge Functions → Secrets</b> e crie <code>OPENAI_API_KEY</code> com a sua chave da OpenAI. Depois é só recarregar o app.</p>`}</div>`:""}
+   ${S.admin?`<div class="card"><h2>Inteligência artificial</h2>${S.ai?`<p class="small" style="margin:0;display:flex;gap:8px;align-items:center"><span style="color:var(--accent)">${ic("check")}</span> Ativada — foto do prato, estimativa de alimentos e relatório semanal disponíveis.</p>`:`<p class="small" style="margin-top:0">Desativada. Para ativar: no painel do Supabase, abra o projeto do app → <b>Edge Functions → Secrets</b> e crie <code>OPENAI_API_KEY</code> com a sua chave da OpenAI. Depois é só recarregar o app.</p>`}</div>`:""}
   </div><div>
    ${suppEditorHTML()}
    ${typeof proStudentCardHTML==="function"?proStudentCardHTML():""}
@@ -938,7 +938,7 @@ document.addEventListener("click",async e=>{
     case "pfsave":{const p=readProfileForm(S.profile);if(!p)break;p.addExercise=$("#pf_addex").checked;S.profile=p;const w=currentWeight()||p.weight;p.targets=buildTargets(p,p.tdee||formulaTDEE(p,w),w);saveProfile();toast("Metas atualizadas");render();break}
     case "pfformula":{const p=S.profile;const w=currentWeight()||p.weight;p.tdee=Math.round(formulaTDEE(p,w));p.targets=buildTargets(p,p.tdee,w);saveProfile();toast(`Gasto redefinido para ${nf(p.tdee)} kcal`);render();break}
     case "cysave":S.profile.cycle={on:$("#cy_on").checked,trainDays:clamp(numv($("#cy_td").value)||4,1,6),shift:Math.max(0,numv($("#cy_sh").value)||0)};saveProfile();toast("Ciclo salvo");render();break;
-    case "export":{const txt=JSON.stringify({app:"NutriPlano",version:2,exported:TODAY(),profile:S.profile,days:S.days});csvDownloadRaw(`nutriplano-backup-${TODAY()}.json`,txt,"application/json");break}
+    case "export":{const txt=JSON.stringify({app:"NXFit",version:2,exported:TODAY(),profile:S.profile,days:S.days});csvDownloadRaw(`nxfit-backup-${TODAY()}.json`,txt,"application/json");break}
     case "acladd":{const em=$("#acl_email").value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast("E-mail inválido");break}
       const {error}=await sb.from("allowed_emails").insert({email:em,is_admin:$("#acl_admin").checked,note:$("#acl_note").value.trim()||null});
       if(error){toast(/duplicate/i.test(error.message)?"Esse e-mail já está liberado":"Não consegui liberar");break}$("#acl_email").value="";$("#acl_note").value="";toast(`${em} liberado — agora ele entra em “Primeiro acesso”`);renderAccessList();break}

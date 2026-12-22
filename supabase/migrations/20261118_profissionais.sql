@@ -1,4 +1,4 @@
--- Nutri Plano — profissionais (nutricionista / personal) com acesso SÓ DE LEITURA aos alunos vinculados.
+-- NXFit — profissionais (nutricionista / personal) com acesso SÓ DE LEITURA aos alunos vinculados.
 -- Apenas acréscimos: nenhuma tabela, política ou função existente é alterada.
 
 -- 1) Cadastro de profissionais (só o administrador cria/edita)

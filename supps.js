@@ -1,5 +1,5 @@
 "use strict";
-/* Nutri Plano — suplementação: rotina por horário e dias, ligação com alimento
+/* NXFit — suplementação: rotina por horário e dias, ligação com alimento
    (lança na refeição ao marcar), estoque do pote, constância e sugestão de proteína.
    Os dados ficam no perfil (profile.supps) e nos dias (day.supps), como já era. */
 const SP_TIMES=[["manha","Manhã"],["pre","Pré-treino"],["pos","Pós-treino"],["tarde","Tarde"],["noite","Noite"],["qualquer","Qualquer horário"]];
@@ -103,7 +103,7 @@ function spVerifyRender(){
   const v=sp.verified;
   $("#mbody").innerHTML=`<div class="mhead">${SPV.fromForm?`<button class="iconbtn" data-sp="verify-back" aria-label="Voltar">${ic("chevL")}</button>`:""}<h3>${ic("shield")} Verificar produto</h3><button class="iconbtn" data-act="close" aria-label="Fechar">${ic("x")}</button></div>
   <div class="vf-head"><b>${esc(sp.name||"Suplemento")}</b>${brand?` <span class="tag">${esc(brand)}</span>`:""}${v?` <span class="tag tag-ok">${ic("shieldok",12)} conferido em ${short(v)}</span>`:""}</div>
-  <p class="small muted" style="margin:6px 0 12px">O Nutri Plano não avalia marcas: ele junta as fontes certas para você conferir. Em caso de dúvida, fale com seu nutricionista, médico ou farmacêutico.</p>
+  <p class="small muted" style="margin:6px 0 12px">O NXFit não avalia marcas: ele junta as fontes certas para você conferir. Em caso de dúvida, fale com seu nutricionista, médico ou farmacêutico.</p>
   <h4 class="vf-h">No rótulo, confira</h4>
   <ul class="vf-list"><li>A expressão <b>“SUPLEMENTO ALIMENTAR”</b> com a forma (cápsula, pó, líquido…).</li><li><b>Fabricante</b> identificado, com CNPJ e endereço.</li><li>Lote, validade e tabela nutricional legíveis.</li><li>Nada de promessa de cura, tratamento ou emagrecimento rápido — suplemento não é medicamento.</li><li>Preço muito abaixo do normal e vendedor desconhecido são sinais de alerta.</li></ul>
   <h4 class="vf-h">Consultar fontes</h4>
