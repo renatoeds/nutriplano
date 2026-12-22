@@ -1,5 +1,5 @@
 // =====================================================================
-// Nutri Plano — BANNER DO TOPO (promoção, novidade, aviso)
+// NXFit — BANNER DO TOPO (promoção, novidade, aviso)
 // Edite só os textos abaixo, faça commit e o banner muda no site.
 //   ativo:    true mostra / false esconde
 //   id:       troque sempre que mudar a campanha (quem fechou o banner
@@ -12,11 +12,11 @@
 //   fechavel: true deixa a pessoa fechar o banner (fica fechado no aparelho)
 //   paginas:  "todas" ou uma lista, ex.: ["diario","progresso"]
 // =====================================================================
-window.NP_BANNER = {
+window.NXFIT_BANNER = {
   ativo: true,
   id: "redesign-2026-11",
   selo: "Novidade",
-  titulo: "Nutri Plano de cara nova",
+  titulo: "NXFit de cara nova",
   texto: "Tema claro e escuro, ícones novos e menu lateral. Planeje. Controle. Evolua.",
   botao: "Ver meu progresso",
   link: "#progresso",

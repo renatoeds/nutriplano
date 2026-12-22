@@ -1,6 +1,6 @@
 {
-  "name": "Nutri Plano",
-  "short_name": "Nutri Plano",
+  "name": "NXFit",
+  "short_name": "NXFit",
   "start_url": "./#diario",
   "display": "standalone",
   "background_color": "#06452F",

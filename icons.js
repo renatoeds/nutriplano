@@ -1,5 +1,5 @@
 "use strict";
-/* Nutri Plano — ícones SVG (traço 2px, grade 24×24) e marca. Só aparência. */
+/* NXFit — ícones SVG (traço 2px, grade 24×24) e marca. Só aparência. */
 const ICONS={
   diario:'<path d="M3 2.5v6.5a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V2.5"/><path d="M6.5 2.5v19"/><path d="M20.5 15V2.5a4.5 4.5 0 0 0-4.5 4.5v6a2 2 0 0 0 2 2h2.5zm0 0v6.5"/>',
   treino:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>',

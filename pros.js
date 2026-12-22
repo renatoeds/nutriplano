@@ -1,5 +1,5 @@
 "use strict";
-/* Nutri Plano — nutricionista / personal com acesso SÓ DE LEITURA aos alunos vinculados.
+/* NXFit — nutricionista / personal com acesso SÓ DE LEITURA aos alunos vinculados.
    O filtro do que cada profissional vê e a regra de só leitura ficam no banco (funções pro_*).
    Aqui só exibimos; nada nesta tela grava dados do aluno. */
 const PRO_KIND={nutri:"Nutricionista",personal:"Personal trainer"};
@@ -54,7 +54,7 @@ function renderAlunos(){
   $("#app").innerHTML=`<div class="row" style="margin-bottom:14px"><h1 style="margin:0">Meus alunos</h1><span class="sp"></span><span class="tag tag-ok">${esc(PRO_KIND[S.pro.kind])} · ${esc(proReg(S.pro))}</span>${S.profile?"":`<button class="btn sm" data-act="logout">${ic("logout",15)} Sair</button>`}</div>
   <div class="card pro-code" style="margin-bottom:14px"><div><div class="small muted">Seu código para os alunos</div><div class="pro-code-n num">${esc(S.pro.code)}</div></div>
    <p class="small muted" style="margin:0">O aluno digita este código em <b>Perfil → Nutricionista e personal</b> e escolhe compartilhar com você. Você só consegue <b>ver</b> os dados — nunca alterar.</p></div>
-  <div id="prolist"><div class="loading">Carregando alunos…</div></div>${S.profile?"":`<p class="small muted" style="margin-top:14px">Quer usar o Nutri Plano para você também? <a href="#diario">Preencher meus dados</a></p>`}`;
+  <div id="prolist"><div class="loading">Carregando alunos…</div></div>${S.profile?"":`<p class="small muted" style="margin-top:14px">Quer usar o NXFit para você também? <a href="#diario">Preencher meus dados</a></p>`}`;
   proLoadList();
 }
 async function proLoadList(){
@@ -267,7 +267,7 @@ function confirmBox(msg){return window.__npConfirm?window.__npConfirm(msg):windo
 function proOnboardWrap(html){
   const role=PRO.role||"aluno",pend=S.proPending;
   const pick=pend?`<div class="card pro-pend" style="margin-bottom:14px">${ic("bell",18)}<div><b>Pedido enviado: ${esc(PRO_KIND[pend.kind])} · ${esc(proReg(pend))}</b><div class="small muted">O administrador vai conferir seu registro no conselho e liberar a área "Meus alunos". Entre de novo depois da aprovação. Enquanto isso, se quiser, use o app para você preenchendo seus dados abaixo.</div></div></div>`
-   :`<div class="card" style="margin-bottom:14px"><h2>Como você vai usar o Nutri Plano?</h2><div class="pro-roles" role="radiogroup">${[["aluno","Sou aluno","Registro minha alimentação, treinos e peso"],["personal","Sou personal trainer","Acompanho meus alunos (precisa de CREF)"],["nutri","Sou nutricionista","Acompanho meus pacientes (precisa de CRN)"]].map(([k,t,s])=>`<button type="button" class="pro-role ${role===k?"on":""}" data-pro="role" data-role="${k}" role="radio" aria-checked="${role===k}"><b>${t}</b><span class="small muted">${s}</span></button>`).join("")}</div></div>`;
+   :`<div class="card" style="margin-bottom:14px"><h2>Como você vai usar o NXFit?</h2><div class="pro-roles" role="radiogroup">${[["aluno","Sou aluno","Registro minha alimentação, treinos e peso"],["personal","Sou personal trainer","Acompanho meus alunos (precisa de CREF)"],["nutri","Sou nutricionista","Acompanho meus pacientes (precisa de CRN)"]].map(([k,t,s])=>`<button type="button" class="pro-role ${role===k?"on":""}" data-pro="role" data-role="${k}" role="radio" aria-checked="${role===k}"><b>${t}</b><span class="small muted">${s}</span></button>`).join("")}</div></div>`;
   const req=!pend&&role!=="aluno"?`<div class="card"><h2>Cadastro de ${esc(PRO_KIND[role])}</h2><p class="small muted" style="margin-top:0">Seu acesso de profissional é liberado depois que o administrador conferir o registro no ${role==="nutri"?"CRN":"CREF"}. Você só consegue ver (nunca alterar) os dados dos alunos que vincularem a conta a você.</p>
     <div class="form"><label class="f">Nome completo (como no conselho)<input type="text" id="pr_name" maxlength="80"></label><label class="f">Número do ${role==="nutri"?"CRN":"CREF"}<input type="text" id="pr_reg" maxlength="20" placeholder="${role==="nutri"?"ex: 12345":"ex: 012345-G"}"></label><label class="f">Estado do registro<select id="pr_uf"><option value="">UF</option>${PRO_UF.map(u=>`<option>${u}</option>`).join("")}</select></label></div>
     <label class="switch small" style="margin-top:10px"><input type="checkbox" id="pr_ok"> Declaro que o registro é meu e está ativo</label>

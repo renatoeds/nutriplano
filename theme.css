@@ -1,5 +1,5 @@
 /* =====================================================================
-   Nutri Plano — base visual (etapa 1 do redesign)
+   NXFit — base visual (etapa 1 do redesign)
    Carregado DEPOIS de base.css e app.css. Só aparência: não altera
    dados, cálculos, autenticação nem integrações.
    Paleta oficial: #06452F · #22C55E · #B7F000 · #FFFFFF · #1F2937 · #E5E7EB
@@ -165,9 +165,9 @@ nav.tabs a.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 16%,tra
   .brand-slogan{display:none}
   .brand-name{font-size:17px}
   .brand-mark{width:32px;height:32px}
-  body.np-in .bnav{display:flex}
-  body.np-in main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
-  body.np-in #toasts{bottom:calc(96px + env(safe-area-inset-bottom))}
+  body.nx-in .bnav{display:flex}
+  body.nx-in main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  body.nx-in #toasts{bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
 /* =====================================================================
@@ -267,29 +267,29 @@ table.t tbody tr:hover td{background:var(--soft)}
    ===================================================================== */
 :root{--side-w:256px}
 @media (min-width:761px){
-  body.np-in{padding-left:var(--side-w)}
-  body.np-in header.top{position:fixed;top:0;bottom:0;left:0;width:var(--side-w);border-bottom:none;border-right:1px solid var(--line);z-index:25;overflow-y:auto;padding-top:0}
-  body.np-in .top-in{flex-direction:column;align-items:stretch;height:100%;min-height:0;max-width:none;padding:22px 14px 16px;gap:22px}
-  body.np-in .brand{padding:0 6px}
-  body.np-in .brand-slogan{display:block}
-  body.np-in nav.tabs{flex-direction:column;overflow:visible;flex:1;gap:3px;order:0;flex-basis:auto}
-  body.np-in nav.tabs a{display:flex;padding:10px 12px;font-size:14px;gap:12px;border-radius:12px}
-  body.np-in nav.tabs a .ic{display:block;width:19px;height:19px}
-  body.np-in nav.tabs a.on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 3px 0 0 var(--brand)}
-  body.np-in .top-actions{justify-content:space-between;border-top:1px solid var(--line);padding:14px 6px 0}
-  body.np-in main{max-width:1180px}
+  body.nx-in{padding-left:var(--side-w)}
+  body.nx-in header.top{position:fixed;top:0;bottom:0;left:0;width:var(--side-w);border-bottom:none;border-right:1px solid var(--line);z-index:25;overflow-y:auto;padding-top:0}
+  body.nx-in .top-in{flex-direction:column;align-items:stretch;height:100%;min-height:0;max-width:none;padding:22px 14px 16px;gap:22px}
+  body.nx-in .brand{padding:0 6px}
+  body.nx-in .brand-slogan{display:block}
+  body.nx-in nav.tabs{flex-direction:column;overflow:visible;flex:1;gap:3px;order:0;flex-basis:auto}
+  body.nx-in nav.tabs a{display:flex;padding:10px 12px;font-size:14px;gap:12px;border-radius:12px}
+  body.nx-in nav.tabs a .ic{display:block;width:19px;height:19px}
+  body.nx-in nav.tabs a.on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 3px 0 0 var(--brand)}
+  body.nx-in .top-actions{justify-content:space-between;border-top:1px solid var(--line);padding:14px 6px 0}
+  body.nx-in main{max-width:1180px}
 }
 /* telas médias: menu só com ícones */
 @media (min-width:761px) and (max-width:1100px){
   :root{--side-w:78px}
-  body.np-in .top-in{padding:18px 10px 14px;align-items:center}
-  body.np-in .brand-txt{display:none}
-  body.np-in .brand{padding:0}
-  body.np-in nav.tabs{width:100%}
-  body.np-in nav.tabs a{justify-content:center;padding:11px 0}
-  body.np-in nav.tabs a .tab-lbl{display:none}
-  body.np-in .top-actions{flex-direction:column;gap:10px;padding:12px 0 0;width:100%;align-items:center}
-  body.np-in .sync span{display:none}
+  body.nx-in .top-in{padding:18px 10px 14px;align-items:center}
+  body.nx-in .brand-txt{display:none}
+  body.nx-in .brand{padding:0}
+  body.nx-in nav.tabs{width:100%}
+  body.nx-in nav.tabs a{justify-content:center;padding:11px 0}
+  body.nx-in nav.tabs a .tab-lbl{display:none}
+  body.nx-in .top-actions{flex-direction:column;gap:10px;padding:12px 0 0;width:100%;align-items:center}
+  body.nx-in .sync span{display:none}
 }
 
 /* banner */
@@ -305,7 +305,7 @@ table.t tbody tr:hover td{background:var(--soft)}
 .promo-img{flex:none;height:76px;max-width:180px;object-fit:contain;border-radius:12px}
 .promo-x{position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;border:none;border-radius:9px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
 .promo-x:hover{background:rgba(255,255,255,.22)}
-body.np-in main{padding-top:18px}
+body.nx-in main{padding-top:18px}
 @media (max-width:760px){
   .promo-wrap{padding:12px 12px 0}
   .promo{flex-wrap:wrap;gap:10px;min-height:0;padding:14px 46px 14px 16px;border-radius:18px}
@@ -315,7 +315,7 @@ body.np-in main{padding-top:18px}
   .promo-body{flex-basis:100%}
   .promo-cta{padding:8px 12px;font-size:13px}
 }
-@media print{.promo-wrap{display:none!important}body.np-in{padding-left:0!important}header.top{display:none!important}}
+@media print{.promo-wrap{display:none!important}body.nx-in{padding-left:0!important}header.top{display:none!important}}
 
 /* ---------- tema claro: mais definição entre áreas ---------- */
 :root:not([data-theme="dark"]) .items li,
@@ -326,7 +326,7 @@ body.np-in main{padding-top:18px}
 :root:not([data-theme="dark"]) .bar,:root:not([data-theme="dark"]) .conf{background:#E2E8E4}
 :root:not([data-theme="dark"]) .ring svg circle:first-child{stroke:#E2E8E4}
 :root:not([data-theme="dark"]) .water i{opacity:.55}
-@media (min-width:761px){:root:not([data-theme="dark"]) body.np-in header.top{background:#FFFFFF;box-shadow:1px 0 0 var(--line),4px 0 18px rgba(31,41,55,.04)}}
+@media (min-width:761px){:root:not([data-theme="dark"]) body.nx-in header.top{background:#FFFFFF;box-shadow:1px 0 0 var(--line),4px 0 18px rgba(31,41,55,.04)}}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .items li,:root:not([data-theme="light"]) .meal-h,:root:not([data-theme="light"]) .kv{border-bottom-color:var(--line)}
   :root:not([data-theme="light"]) .meal-h{background:transparent}
@@ -334,7 +334,7 @@ body.np-in main{padding-top:18px}
   :root:not([data-theme="light"]) .bar,:root:not([data-theme="light"]) .conf{background:var(--soft)}
   :root:not([data-theme="light"]) .ring svg circle:first-child{stroke:var(--soft)}
   :root:not([data-theme="light"]) .water i{opacity:.35}
-  @media (min-width:761px){:root:not([data-theme="light"]) body.np-in header.top{background:var(--header-bg);box-shadow:none}}
+  @media (min-width:761px){:root:not([data-theme="light"]) body.nx-in header.top{background:var(--header-bg);box-shadow:none}}
 }
 
 input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:17px;height:17px}

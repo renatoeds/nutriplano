@@ -1,5 +1,5 @@
 "use strict";
-/* Nutri Plano — camada de interface do redesign: tema claro/escuro/automático,
+/* NXFit — camada de interface do redesign: tema claro/escuro/automático,
    ícones do menu, barra de navegação inferior no celular e menu "Mais".
    Não altera dados, cálculos nem autenticação; usa render()/showModal() do app.js. */
 (function(){
@@ -8,7 +8,7 @@
   const MORE0=[["coach","Ajuste da dieta"],["alimentos","Alimentos"],["calculadora","Calculadora"],["relatorio","Relatório"],["perfil","Perfil e metas"]];
   const moreList=()=>(typeof S!=="undefined"&&S.pro)?[["alunos","Meus alunos"],...MORE0]:MORE0;
   const mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
-  const getTheme=()=>{try{const t=localStorage.getItem("np-theme");return t==="light"||t==="dark"?t:"auto"}catch(e){return "auto"}};
+  const getTheme=()=>{try{const t=localStorage.getItem("nxfit-theme");return t==="light"||t==="dark"?t:"auto"}catch(e){return "auto"}};
   function applyTheme(t){
     const r=document.documentElement;
     if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);
@@ -24,7 +24,7 @@
   let syncVisibility=function(){
     const tb=document.getElementById("topbar"),tabs=document.getElementById("tabs");
     const inApp=tb&&tb.style.display!=="none"&&tabs&&tabs.style.visibility!=="hidden";
-    document.body.classList.toggle("np-in",!!inApp);
+    document.body.classList.toggle("nx-in",!!inApp);
   };
   function openMore(){
     showModal();
@@ -34,7 +34,7 @@
   }
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-ui]");if(!b)return;const a=b.dataset.ui;
-    if(a==="theme"){const t=NEXT[getTheme()];try{localStorage.setItem("np-theme",t)}catch(err){}applyTheme(t);toastSafe(LABEL[t]);rerender()}
+    if(a==="theme"){const t=NEXT[getTheme()];try{localStorage.setItem("nxfit-theme",t)}catch(err){}applyTheme(t);toastSafe(LABEL[t]);rerender()}
     if(a==="more"){e.preventDefault();openMore()}
     if(a==="go"){closeModal()}
   });
@@ -48,10 +48,10 @@
   if(window.MutationObserver){const mo=new MutationObserver(()=>syncVisibility());tb&&mo.observe(tb,{attributes:true,attributeFilter:["style"]});tabs&&mo.observe(tabs,{attributes:true,attributeFilter:["style"]})}
   // banner do topo (conteúdo em banner.js)
   function renderPromo(){
-    const el=document.getElementById("promo");if(!el)return;const B=window.NP_BANNER;
-    let closed="";try{closed=localStorage.getItem("np-banner-closed")||""}catch(e){}
+    const el=document.getElementById("promo");if(!el)return;const B=window.NXFIT_BANNER;
+    let closed="";try{closed=localStorage.getItem("nxfit-banner-closed")||""}catch(e){}
     const pg=(location.hash.slice(1)||"diario");const okPage=!B||!Array.isArray(B.paginas)||B.paginas.includes(pg);
-    const show=B&&B.ativo&&B.titulo&&okPage&&!(B.fechavel&&closed===B.id)&&document.body.classList.contains("np-in");
+    const show=B&&B.ativo&&B.titulo&&okPage&&!(B.fechavel&&closed===B.id)&&document.body.classList.contains("nx-in");
     if(!show){el.hidden=true;el.innerHTML="";return}
     const ext=/^https?:\/\//.test(B.link||"");const e=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     el.innerHTML=`<div class="promo${B.imagem?" has-img":""}" role="region" aria-label="Destaque">
@@ -61,7 +61,7 @@
       ${B.fechavel?`<button class="promo-x" data-ui="promo-x" aria-label="Fechar banner">${ic("x",16)}</button>`:""}</div>`;
     el.hidden=false;
   }
-  document.addEventListener("click",e=>{if(e.target.closest('[data-ui="promo-x"]')){try{localStorage.setItem("np-banner-closed",(window.NP_BANNER||{}).id||"")}catch(err){}renderPromo()}});
+  document.addEventListener("click",e=>{if(e.target.closest('[data-ui="promo-x"]')){try{localStorage.setItem("nxfit-banner-closed",(window.NXFIT_BANNER||{}).id||"")}catch(err){}renderPromo()}});
   const _sv=syncVisibility;syncVisibility=function(){_sv();renderPromo()};
   // rótulos para o menu recolhido (só ícones)
   document.querySelectorAll("#tabs a[data-v]").forEach(a=>{a.title=a.textContent.trim();const t=a.childNodes[a.childNodes.length-1];if(t&&t.nodeType===3){const sp=document.createElement("span");sp.className="tab-lbl";sp.textContent=t.textContent;a.replaceChild(sp,t)}});
